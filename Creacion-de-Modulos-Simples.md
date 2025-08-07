@@ -44,7 +44,7 @@ Modules/
     └── Tests/Unit/PostTest.php
 ```
 
-## ✅ ¿Cuándo Usar esta Opción?
+## ✅¿Cuándo Usar esta Opción?
 
 Esta forma de usar el comando es ideal para:
 
