@@ -7,8 +7,11 @@ Laravel Module Maker es una herramienta poderosa para desarrolladores que buscan
 ### 🚀 Características Destacadas
 
 * Generación de Módulos Limpios: Crea una estructura de módulo completa con todos los componentes esenciales (Modelo, Controlador, Repositorio, etc.) listos para ser personalizados.
+
 * Generación Dinámica con JSON: Define la estructura de tu módulo, sus modelos, atributos y relaciones usando un simple archivo de configuración JSON.
+
 * Añadir Componentes Individuales: Añade rápidamente componentes específicos (como un nuevo modelo o servicio) a un módulo ya existente.
+
 * Stubs Personalizables: Modifica las plantillas de código (stubs) para adaptar el paquete a tus propias convenciones de codificación.
 
 ### ⚡ Comienzo Rápido
