@@ -42,6 +42,8 @@ Al ejecutarlo, se creará un nuevo directorio llamado module-maker-config dentro
 
 Ahora que el paquete está instalado y configurado, te invitamos a explorar las otras secciones de esta wiki para descubrir todo su potencial:
 
+* [Creacion de Modulos Simples](https://github.com/Innodite/laravel-module-maker/wiki/Creacion-de-Modulos-Simples): Aprende a crear modulos simples
+
 * [Creación de Módulos Dinámicos con JSON](https://github.com/Innodite/laravel-module-maker/wiki/Creacion-de-Modulos-Dinamicos-con-JSON): Aprende a crear módulos complejos usando archivos JSON.
 
 * [Creación de Componentes Individuales]: Descubre cómo añadir componentes específicos a módulos existentes.
