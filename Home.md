@@ -15,16 +15,17 @@ Laravel Module Maker es una herramienta poderosa para desarrolladores que buscan
 
 Sigue estos sencillos pasos para instalar y configurar el paquete en tu proyecto Laravel.
 
-### Instalación vía Composer
+### ⚡ Instalación vía Composer
 
 Abre tu terminal y ejecuta el siguiente comando en la raíz de tu proyecto:
 
 `composer require innodite/laravel-module-maker`
 
-Configuración del Paquete
+### ⚡ Configuración del Paquete
 
 Una vez instalado, ejecuta el comando de configuración para publicar los stubs y los archivos de ejemplo. Estos archivos son las plantillas que el paquete utiliza y puedes personalizarlas a tu gusto.
-php artisan innodite:module-setup
+
+`php artisan innodite:module-setup`
 
 📚 Explora la Documentación
 
