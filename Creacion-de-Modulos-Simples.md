@@ -16,25 +16,33 @@ Por ejemplo, si necesitas un módulo para gestionar publicaciones (Posts), simpl
 
 Al ejecutar este comando, el paquete generará una estructura modular completa para Post, incluyendo los siguientes archivos esenciales en la carpeta del módulo:
 
-* Modelo: Post.php
+Estructura generada:
 
-* Controlador: PostController.php
-
-* Servicio e Interfaz: PostServiceInterface.php y PostService.php
-
-* Form Request: PostRequest.php
-
-* Repositorio e Interfaz: PostRepositoryInterface.php y PostRepository.php
-
-* Factory: PostFactory.php
-
-* Migración: create_posts_table.php
-
-* Seeder: PostSeeder.php
-
-* Test: PostTest.php
-
-* Provider: PostServiceProvider.php
+```
+Modules/
+└── Post/
+    ├── config/
+    ├── Http/
+    │   ├── Controllers/PostController.php
+    │   └── Requests/PostRequest.php
+    ├── Models/Post.php
+    ├── Services/
+    │   ├── Contracts/PostServiceInterface.php
+    │   └── PostService.php
+    ├── Repositories/
+    │   ├── Contracts/PostRepositoryInterface.php
+    │   └── PostRepository.php
+    ├── Providers/PostServiceProvider.php
+    ├── Database/
+    │   ├── Migrations/202X_XX_XX_XXXXXX_create_posts_table.php
+    │   ├── Seeders/PostSeeder.php
+    │   └── Factories/PostFactory.php
+    ├── routes/api.php
+    ├── routes/web.php
+    ├── resources/views/
+    ├── resources/lang/
+    └── Tests/Unit/PostTest.php
+```
 
 ## ✅ ¿Cuándo Usar esta Opción?
 
