@@ -46,6 +46,8 @@ Ahora que el paquete está instalado y configurado, te invitamos a explorar las 
 
 * [Creación de Módulos Dinámicos con JSON](https://github.com/Innodite/laravel-module-maker/wiki/Creacion-de-Modulos-Dinamicos-con-JSON): Aprende a crear módulos complejos usando archivos JSON.
 
+* [Estructura del JSON para Creacion de Modulos Dinamicos](https://github.com/Innodite/laravel-module-maker/wiki/Estructura-del-JSON-para-M%C3%B3dulos-Din%C3%A1micos): Revisa que otros tipos de datos soporta y cual es su estructura
+
 * [Creación de Componentes Individuales]: Descubre cómo añadir componentes específicos a módulos existentes.
 
 * [Personalización]: Aprende a modificar las plantillas de código para que se adapten a tu estilo.
