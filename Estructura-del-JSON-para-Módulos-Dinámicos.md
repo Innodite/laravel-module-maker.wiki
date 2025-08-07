@@ -1,0 +1,149 @@
+# 📄 Guía Definitiva para Módulos Dinámicos en Laravel con JSON
+
+Esta guía te permite definir módulos completos en Laravel usando un archivo JSON estructurado, compatible con laravel-module-maker. Ideal para generar modelos, migraciones, controladores, Requests, factorías y más, todo desde una sola fuente de verdad reproducible.
+
+## 🧩 1. Estructura General del Archivo
+
+El archivo JSON debe contener un objeto raíz con dos claves principales:
+
+"module_name": Nombre del módulo (ej. "Blog"). Se usará para nombrar carpetas, clases y archivos generados.
+
+"components": Array de entidades que representan modelos completos. Cada componente genera su modelo, migración, controlador, Request, factory, etc.
+
+Ejemplo básico:
+
+``` json
+{
+  "module_name": "Blog",
+  "components": []
+}
+```
+
+## 🧱 2. Componentes del Módulo
+
+Cada objeto dentro de "components" representa una entidad del sistema. Debe incluir:
+
+"name": Nombre del modelo (ej. "Post").
+
+"table": Nombre de la tabla en la base de datos.
+
+"attributes": Array de columnas que definen la estructura de la tabla.
+
+"indexes" (opcional): Array de índices para optimizar consultas.
+
+Ejemplo:
+``` json
+{
+  "name": "Post",
+  "table": "posts",
+  "attributes": [],
+  "indexes": []
+}
+```
+## 🧬 3. Atributos: Tipos de Datos y Modificadores
+
+El array "attributes" es el corazón de la configuración, donde cada objeto define una columna de la tabla. El generador valida cada atributo para asegurarse de que sea compatible con el tipo de dato seleccionado.
+
+## 🔤 3.1. Texto y Tipos Especiales
+Estos tipos de datos almacenan texto y otros identificadores.
+
+| Tipo de Dato | Propiedades Requeridas | Propiedades Opcionales | Ejemplo JSON |
+|--------------|------------------------|-------------------------|--------------|
+| string       | name, type             | length, nullable, unique, default, after | `{"name": "title", "type": "string", "length": 255}` |
+| text         | name, type             | nullable, default, after | `{"name": "body", "type": "text", "nullable": true}` |
+| char         | name, type             | length, nullable, unique, default, after | `{"name": "code", "type": "char", "length": 5}` |
+| uuid         | name, type             | nullable, unique, default, after | `{"name": "uuid", "type": "uuid", "unique": true}` |
+| json, jsonb  | name, type             | nullable, default, after | `{"name": "data", "type": "json"}` |
+| enum         | name, type, options    | nullable, default, after | `{"name": "status", "type": "enum", "options": ["pending", "active"]}` |
+
+## 🔢 3.2. Números
+Estos tipos de datos almacenan valores numéricos, incluyendo enteros y decimales.
+
+| Tipo de Dato | Propiedades Requeridas | Propiedades Opcionales | Ejemplo JSON |
+|--------------|------------------------|-------------------------|--------------|
+| integer | name, type | nullable, unique, default, after | `{"name": "views", "type": "integer", "default": 0}` |
+| tinyInteger, smallInteger, mediumInteger, bigInteger | name, type | nullable, unique, default, after | `{"name": "user_id", "type": "bigInteger"}` |
+| unsignedBigInteger | name, type | nullable, unique, default, after | `{"name": "post_id", "type": "unsignedBigInteger"}` |
+| decimal, double, float | name, type, total, places | nullable, unique, default, after | `{"name": "price", "type": "decimal", "total": 8, "places": 2}` |
+| boolean | name, type | nullable, default, after | `{"name": "is_active", "type": "boolean", "default": false}` |
+
+
+## 📅 3.3. Fechas y Tiempos
+Estos tipos de datos almacenan valores de fecha y hora.
+| Tipo de Dato | Propiedades Requeridas | Propiedades Opcionales | Ejemplo JSON |
+|--------------|------------------------|-------------------------|--------------|
+| timestamp    | name, type             | nullable, default, after | `{"name": "published_at", "type": "timestamp"}` |
+| date         | name, type             | nullable, default, after | `{"name": "event_date", "type": "date"}` |
+| dateTime     | name, type             | nullable, default, after | `{"name": "start_date", "type": "dateTime"}` |
+| time         | name, type             | nullable, default, after | `{"name": "start_time", "type": "time"}` |
+| year         | name, type             | nullable, default, after | `{"name": "year_of_release", "type": "year"}` |
+
+
+
+## 🔗 3.4. Relaciones (Claves Foráneas)
+Define las relaciones entre tus tablas. Existen dos formas de hacerlo.
+| Tipo de Dato | Propiedades Requeridas | Propiedades Opcionales | Ejemplo JSON |
+|--------------|------------------------|-------------------------|--------------|
+| foreignId    | name, type, on         | onDelete, onUpdate, nullable, after | `{"name": "post_id", "type": "foreignId", "on": "posts", "onDelete": "cascade"}` |
+| foreign      | name, type, references, on | onDelete, onUpdate, nullable, after | `{"name": "author_id", "type": "foreign", "references": "id", "on": "users"}` |
+
+
+
+## 🛠️ 3.5. Helpers Comunes
+Estos tipos de datos especiales simplifican la definición de columnas comunes.
+| Tipo de Dato       | Descripción |
+|--------------------|-------------|
+| id, bigIncrements, increments | Clave primaria autoincremental. Si no se define, se añade `id()` por defecto. |
+| timestamps, softDeletes, softDeletesTz | Columnas `created_at`, `updated_at` y borrado suave. Se añaden automáticamente si no se incluyen. |
+| morphs, nullableMorphs | Relaciones polimórficas. |
+
+⚠️ Si no defines id o timestamps, el generador los añadirá automáticamente.
+
+## 4. Definición de Índices
+
+El nodo "indexes" es un array opcional para crear índices en tus tablas y optimizar las consultas.
+
+* "columns": (string o array) El nombre de una columna o un array de nombres para un índice compuesto.
+
+* "type": (string) El tipo de índice. Valores comunes: "index", "unique", "primary", "fulltext" o "spatial".
+
+Ejemplo:
+``` json
+"indexes": [
+  { "columns": "user_id", "type": "index" },
+  { "columns": ["first_name", "last_name"], "type": "index" }
+]
+```
+🧪 5. Ejemplo Completo
+``` json
+{
+  "module_name": "Blog",
+  "components": [
+    {
+      "name": "Post",
+      "table": "posts",
+      "attributes": [
+        { "name": "title", "type": "string", "length": 255 },
+        { "name": "slug", "type": "string", "unique": true },
+        { "name": "body", "type": "text" },
+        { "name": "user_id", "type": "foreignId", "on": "users", "onDelete": "cascade" },
+        { "name": "published_at", "type": "dateTime", "nullable": true }
+      ],
+      "indexes": [
+        { "columns": "user_id", "type": "index" }
+      ]
+    },
+    {
+      "name": "Comment",
+      "table": "comments",
+      "attributes": [
+        { "name": "body", "type": "string", "length": 500 },
+        { "name": "post_id", "type": "foreignId", "on": "posts", "onDelete": "cascade" }
+      ],
+      "indexes": [
+        { "columns": "post_id", "type": "index" }
+      ]
+    }
+  ]
+}
+```
