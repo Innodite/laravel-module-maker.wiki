@@ -1,10 +1,10 @@
-### 👋 Bienvenido a la Wiki
+# 👋 Bienvenido a la Wiki
 
 Este es el hogar de la documentación completa para el paquete Laravel Module Maker.
 
 Laravel Module Maker es una herramienta poderosa para desarrolladores que buscan generar módulos, componentes y estructuras de código de forma rápida, limpia y profesional, siguiendo las mejores prácticas de desarrollo en Laravel.
 
-### 🚀 Características Destacadas
+## 🚀 Características Destacadas
 
 * Generación de Módulos Limpios: Crea una estructura de módulo completa con todos los componentes esenciales (Modelo, Controlador, Repositorio, etc.) listos para ser personalizados.
 
@@ -14,27 +14,38 @@ Laravel Module Maker es una herramienta poderosa para desarrolladores que buscan
 
 * Stubs Personalizables: Modifica las plantillas de código (stubs) para adaptar el paquete a tus propias convenciones de codificación.
 
-### ⚡ Comienzo Rápido
+## ⚡Comienzo Rápido
 
 Sigue estos sencillos pasos para instalar y configurar el paquete en tu proyecto Laravel.
 
-### ⚡ Instalación vía Composer
+## 🛠️Paso 1: Instalación vía Composer
 
 Abre tu terminal y ejecuta el siguiente comando en la raíz de tu proyecto:
 
 `composer require innodite/laravel-module-maker`
 
-### ⚡ Configuración del Paquete
+## ⚙️Paso 2: Configuración del Paquete
 
-Una vez instalado, ejecuta el comando de configuración para publicar los stubs y los archivos de ejemplo. Estos archivos son las plantillas que el paquete utiliza y puedes personalizarlas a tu gusto.
+Una vez que has instalado el paquete a través de Composer, el primer paso es ejecutar el comando de configuración inicial. Este comando prepara tu proyecto para el uso del paquete.
 
 `php artisan innodite:module-setup`
 
-📚 Explora la Documentación
+## ¿Qué hace este comando?
+
+Al ejecutarlo, se creará un nuevo directorio llamado module-maker-config dentro de tu carpeta Modules. Dentro de este directorio, encontrarás:
+
+* Stubs del paquete: Plantillas que el paquete utiliza para generar modelos, controladores, migraciones, etc. Puedes modificar estos archivos para personalizar la estructura del código generado.
+
+* Archivos JSON de ejemplo: Archivos de configuración de ejemplo que te servirán como guía para crear tus propios JSON.
+
+## 📚Explora la Documentación
 
 Ahora que el paquete está instalado y configurado, te invitamos a explorar las otras secciones de esta wiki para descubrir todo su potencial:
 
-* [[Creación de Módulos Dinámicos (JSON)]]: Aprende a crear módulos complejos usando archivos JSON.
-* [[Creación de Componentes Individuales]]: Descubre cómo añadir componentes específicos a módulos existentes.
-* [[Personalización]]: Aprende a modificar las plantillas de código para que se adapten a tu estilo.
-* [[Referencia de Comandos]]: Una lista completa de todos los comandos disponibles.
+* [Creación de Módulos Dinámicos (JSON)]: Aprende a crear módulos complejos usando archivos JSON.
+
+* [Creación de Componentes Individuales]: Descubre cómo añadir componentes específicos a módulos existentes.
+
+* [Personalización]: Aprende a modificar las plantillas de código para que se adapten a tu estilo.
+
+* [Referencia de Comandos]: Una lista completa de todos los comandos disponibles.
