@@ -128,6 +128,16 @@ El nodo "relations" es un array opcional para definir las relaciones de Eloquent
 
 * model: El nombre del modelo relacionado. (No requerido para relaciones polimórficas).
 
+Propiedades Opcionales para Relaciones No Convencionales
+
+Para los casos en que los nombres de las columnas no siguen las convenciones de Laravel, puedes usar las siguientes propiedades opcionales para personalizar la relación:
+
+* foreignKey: El nombre de la clave foránea en la tabla del modelo actual.
+
+* localKey: La clave local en el modelo actual. Se usa en relaciones como hasOne, hasMany o belongsToMany.
+
+* ownerKey: La clave primaria en el modelo padre. Se usa en relaciones como belongsTo o hasOne.
+
 Propiedades opcionales
 | Tipo de Relación         | Propiedades Opcionales                    | Descripción                                                                 |
 |--------------------------|-------------------------------------------|------------------------------------------------------------------------------|
@@ -177,11 +187,23 @@ Propiedades opcionales
         { "name": "username", "type": "string", "unique": true },
         { "name": "email", "type": "string", "unique": true },
         { "name": "password", "type": "string" },
-        { "name": "role_id", "type": "foreign", "references": "id", "on": "roles", "onDelete": "set null", "nullable": true }
+        { "name": "user_unique_id", "type": "string", "length": 16, "unique": true }
       ],
       "relations": [
         { "name": "posts", "type": "hasMany", "model": "Post" },
-        { "name": "profileImage", "type": "morphOne", "model": "Image", "morphName": "imageable" }
+        { "name": "profile", "type": "hasOne", "model": "Profile", "foreignKey": "user_unique_id", "localKey": "user_unique_id" }
+      ]
+    },
+    {
+      "name": "Profile",
+      "table": "profiles",
+      "attributes": [
+        { "name": "bio", "type": "text" },
+        { "name": "website", "type": "string", "nullable": true },
+        { "name": "user_unique_id", "type": "string", "length": 16, "unique": true }
+      ],
+      "relations": [
+        { "name": "user", "type": "belongsTo", "model": "User", "foreignKey": "user_unique_id", "ownerKey": "user_unique_id" }
       ]
     },
     {
@@ -220,4 +242,5 @@ Propiedades opcionales
     }
   ]
 }
+
 ```
