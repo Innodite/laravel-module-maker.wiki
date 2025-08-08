@@ -141,7 +141,7 @@ Propiedades opcionales
   { "name": "image", "type": "morphOne", "model": "Image", "morphName": "imageable" }
 ]
 ```
-## 🧪 6. Ejemplo Completo
+## 🧪 6. Ejemplo Completo con Todos los Casos de Uso
 ``` json
 {
   "module_name": "Blog",
@@ -150,35 +150,72 @@ Propiedades opcionales
       "name": "Post",
       "table": "posts",
       "attributes": [
+        { "name": "uuid", "type": "uuid", "unique": true },
         { "name": "title", "type": "string", "length": 255 },
         { "name": "slug", "type": "string", "unique": true },
-        { "name": "body", "type": "text" },
+        { "name": "body", "type": "text", "nullable": true },
         { "name": "user_id", "type": "foreignId", "on": "users", "onDelete": "cascade" },
-        { "name": "published_at", "type": "dateTime", "nullable": true }
+        { "name": "status", "type": "enum", "options": ["draft", "published", "archived"], "default": "draft" },
+        { "name": "meta", "type": "json" },
+        { "name": "is_published", "type": "boolean", "default": false },
+        { "name": "published_at", "type": "timestamp", "nullable": true }
       ],
       "indexes": [
-        { "columns": "user_id", "type": "index" }
+        { "columns": "user_id", "type": "index" },
+        { "columns": ["title", "slug"], "type": "index" }
       ],
       "relations": [
-        { "name": "author", "type": "belongsTo", "model": "User" },
-        { "name": "comments", "type": "hasMany", "model": "Comment" }
+        { "name": "user", "type": "belongsTo", "model": "User" },
+        { "name": "comments", "type": "hasMany", "model": "Comment" },
+        { "name": "tags", "type": "morphToMany", "model": "Tag", "morphName": "taggable" }
+      ]
+    },
+    {
+      "name": "User",
+      "table": "users",
+      "attributes": [
+        { "name": "username", "type": "string", "unique": true },
+        { "name": "email", "type": "string", "unique": true },
+        { "name": "password", "type": "string" },
+        { "name": "role_id", "type": "foreign", "references": "id", "on": "roles", "onDelete": "set null", "nullable": true }
+      ],
+      "relations": [
+        { "name": "posts", "type": "hasMany", "model": "Post" },
+        { "name": "profileImage", "type": "morphOne", "model": "Image", "morphName": "imageable" }
       ]
     },
     {
       "name": "Comment",
       "table": "comments",
       "attributes": [
-        { "name": "body", "type": "string", "length": 500 },
+        { "name": "body", "type": "string" },
         { "name": "post_id", "type": "foreignId", "on": "posts", "onDelete": "cascade" },
-        { "name": "user_id", "type": "foreignId", "on": "users", "onDelete": "cascade" },
         { "name": "commentable", "type": "morphs" }
-      ],
-      "indexes": [
-        { "columns": "post_id", "type": "index" }
       ],
       "relations": [
         { "name": "post", "type": "belongsTo", "model": "Post" },
-        { "name": "user", "type": "belongsTo", "model": "User" }
+        { "name": "commentable", "type": "morphTo" }
+      ]
+    },
+    {
+      "name": "Image",
+      "table": "images",
+      "attributes": [
+        { "name": "url", "type": "string" },
+        { "name": "imageable", "type": "morphs" }
+      ],
+      "relations": [
+        { "name": "imageable", "type": "morphTo" }
+      ]
+    },
+    {
+      "name": "Tag",
+      "table": "tags",
+      "attributes": [
+        { "name": "name", "type": "string", "unique": true }
+      ],
+      "relations": [
+        { "name": "posts", "type": "morphToMany", "model": "Post", "morphName": "taggable" }
       ]
     }
   ]
