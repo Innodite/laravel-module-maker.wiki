@@ -31,13 +31,16 @@ Cada objeto dentro de "components" representa una entidad del sistema. Debe incl
 
 "indexes" (opcional): Array de índices para optimizar consultas.
 
+"relations" (opcional): Array de relaciones de Eloquent.
+
 Ejemplo:
 ``` json
 {
   "name": "Post",
   "table": "posts",
   "attributes": [],
-  "indexes": []
+  "indexes": [],
+  "relations": []
 }
 ```
 ## 🧬 3. Atributos: Tipos de Datos y Modificadores
@@ -114,7 +117,31 @@ Ejemplo:
   { "columns": ["first_name", "last_name"], "type": "index" }
 ]
 ```
-🧪 5. Ejemplo Completo
+
+## 5. Definición de Relaciones
+
+El nodo "relations" es un array opcional para definir las relaciones de Eloquent en el modelo. Cada objeto de relación debe contener:
+
+* name: El nombre del método de la relación (ej. "user", "comments").
+
+* type: El tipo de relación de Eloquent (ej. "belongsTo", "hasMany", "morphOne").
+
+* model: El nombre del modelo relacionado. (No requerido para relaciones polimórficas).
+
+Propiedades opcionales
+| Tipo de Relación         | Propiedades Opcionales                    | Descripción                                                                 |
+|--------------------------|-------------------------------------------|------------------------------------------------------------------------------|
+| `belongsTo`, `hasMany`, `hasOne` | `foreignKey`, `localKey`, `ownerKey`     | Claves para relaciones personalizadas.                                      |
+| `morphOne`, `morphMany`  | `morphName`                               | Requerida para relaciones polimórficas. El nombre del par de columnas polimórficas (ej. `"imageable"`). |
+
+``` json
+"relations": [
+  { "name": "user", "type": "belongsTo", "model": "User" },
+  { "name": "comments", "type": "hasMany", "model": "Comment" },
+  { "name": "image", "type": "morphOne", "model": "Image", "morphName": "imageable" }
+]
+```
+## 🧪 6. Ejemplo Completo
 ``` json
 {
   "module_name": "Blog",
@@ -131,6 +158,10 @@ Ejemplo:
       ],
       "indexes": [
         { "columns": "user_id", "type": "index" }
+      ],
+      "relations": [
+        { "name": "author", "type": "belongsTo", "model": "User" },
+        { "name": "comments", "type": "hasMany", "model": "Comment" }
       ]
     },
     {
@@ -138,10 +169,16 @@ Ejemplo:
       "table": "comments",
       "attributes": [
         { "name": "body", "type": "string", "length": 500 },
-        { "name": "post_id", "type": "foreignId", "on": "posts", "onDelete": "cascade" }
+        { "name": "post_id", "type": "foreignId", "on": "posts", "onDelete": "cascade" },
+        { "name": "user_id", "type": "foreignId", "on": "users", "onDelete": "cascade" },
+        { "name": "commentable", "type": "morphs" }
       ],
       "indexes": [
         { "columns": "post_id", "type": "index" }
+      ],
+      "relations": [
+        { "name": "post", "type": "belongsTo", "model": "Post" },
+        { "name": "user", "type": "belongsTo", "model": "User" }
       ]
     }
   ]
