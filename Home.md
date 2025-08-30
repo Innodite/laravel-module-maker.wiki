@@ -30,6 +30,14 @@ Una vez que has instalado el paquete a través de Composer, el primer paso es ej
 
 `php artisan innodite:module-setup`
 
+- Modificar el composer.json y agregar esta linea 
+
+`"autoload": {
+        "psr-4": {
+            "Modules\\": "Modules/"
+        }
+    },`
+
 ## ¿Qué hace este comando?
 
 Al ejecutarlo, se creará un nuevo directorio llamado module-maker-config dentro de tu carpeta Modules. Dentro de este directorio, encontrarás:
